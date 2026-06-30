@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kata Mutiara — Jawaban dari Berbagai Dunia</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #d9c9a3;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.15), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0,0,0,0.06), transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'EB Garamond', Georgia, serif;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .app { 
+      width: 100%; 
+      max-width: 820px; 
+      opacity: 0;
+      animation: fadeInApp 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes fadeInApp {
+      to { opacity: 1; }
+    }
+
+    .eyebrow {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6b5836;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .card {
+      background: #f1e6c9;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(120,95,50,0.025) 0px, rgba(120,95,50,0.025) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at 6% 8%, rgba(110,85,40,0.12), transparent 35%),
+        radial-gradient(circle at 96% 94%, rgba(110,85,40,0.14), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(110,85,40,0.08), transparent 30%);
+      border-radius: 6px;
+      border: 1px solid #c3ab78;
+      box-shadow: 
+        0 1px 0 rgba(255,255,255,0.4) inset, 
+        0 22px 50px -25px rgba(60,45,20,0.5);
+      position: relative;
+      overflow: hidden;
+      min-height: 440px;
+      display: flex;
+      transition: opacity 350ms cubic-bezier(0.4, 0, 0.2, 1), transform 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card.flip { 
+      opacity: 0; 
+      transform: scale(0.98) translateY(6px); 
+    }
+
+    .card-illustration {
+      flex: 0 0 45%;
+      border-right: 1px solid #c3ab78;
+      position: relative;
+      overflow: hidden;
+      background: #e5d7b5;
+    }
+
+    .card-illustration::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(110,85,40,0.25);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .quote-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: sepia(0.3) contrast(1.15) brightness(0.85);
+      transition: opacity 500ms ease;
+      opacity: 0;
+    }
+
+    .quote-image.loaded {
+      opacity: 1;
+    }
+
+    .card-text {
+      flex: 1;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      line-height: 0.5;
+      color: #a3895a;
+      margin-bottom: 16px;
+      user-select: none;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.55;
+      color: #3a2e1f;
+      margin: 0 0 22px;
+    }
+
+    .quote-source { 
+      font-size: 14px; 
+      color: #7a6a47; 
+      margin: 0; 
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .quote-theme {
+      margin-top: 24px;
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6b5836;
+      border: 1px solid #b89c66;
+      border-radius: 2px;
+      padding: 3px 10px;
+      font-weight: 600;
+      background: rgba(184, 156, 102, 0.05);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .btn {
+      background: #f1e6c9;
+      border: 1px solid #8a7142;
+      color: #4a3c22;
+      border-radius: 4px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 200ms ease, transform 100ms ease, box-shadow 200ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 5px rgba(60, 45, 20, 0.1);
+    }
+    .btn:hover { 
+      background: #ebe0bf; 
+      box-shadow: 0 4px 10px rgba(60, 45, 20, 0.15);
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-icon-secondary {
+      background: #f1e6c9;
+      border: 1px solid #b89c66;
+      color: #6b5836;
+      border-radius: 4px;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 200ms ease;
+      box-shadow: 0 2px 5px rgba(60, 45, 20, 0.1);
+    }
+    .btn-icon-secondary:hover { 
+      background: #ebe0bf; 
+      color: #8a3c2c;
+      border-color: #8a3c2c;
+    }
+    .btn-icon-secondary.active { 
+      color: #ffffff; 
+      background: #8a3c2c; 
+      border-color: #8a3c2c; 
+    }
+
+    .right-controls { 
+      display: flex; 
+      gap: 12px; 
+      align-items: center; 
+    }
+    
+    .counter { 
+      font-size: 13px; 
+      color: #6b5836; 
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      background: rgba(184, 156, 102, 0.15);
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 156, 102, 0.25);
+    }
+
+    .footer-note { 
+      text-align: center; 
+      margin-top: 24px; 
+      font-size: 13px; 
+      color: #7a6a47; 
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .card { 
+        flex-direction: column; 
+        min-height: 0; 
+      }
+      .card-illustration { 
+        border-right: none; 
+        border-bottom: 1px solid #c3ab78; 
+        flex: 0 0 260px; 
+        width: 100%; 
+      }
+      .card-text { 
+        padding: 30px 24px; 
+      }
+      .quote-text {
+        font-size: 19px;
+      }
+      .controls {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .right-controls {
+        justify-content: space-between;
+      }
+      .btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="eyebrow" id="app-title">Jawaban dari Berbagai Dunia</div>
+
+  <div class="card" id="card">
+    <div class="card-illustration">
+      <img id="quote-image" class="quote-image" src="" alt="Visual Refleksi">
+    </div>
+    
+    <div class="card-text">
+      <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+      <p class="quote-text" id="quote-text">Memilih pesan bijak untuk jiwamu...</p>
+      <p class="quote-source" id="quote-source">— Memuat</p>
+      <div>
+        <span class="quote-theme" id="quote-theme">Menyelaras</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="new-quote-btn">
+      <span aria-hidden="true">&#x21bb;</span> Cari jawaban lain
+    </button>
+    <div class="right-controls">
+      <span class="counter" id="counter-display">0 / 0</span>
+      <button class="btn-icon-secondary" id="fav-btn" aria-label="Simpan ke favorit" title="Simpan ke favorit">&#9825;</button>
+    </div>
+  </div>
+  <p class="footer-note">Jika hidup sedang terasa berat, ingatlah bahwa kamu tidak harus menanggungnya sendirian.</p>
+</div>
+
+<script>
+  const quotesDatabase = [
+    {
+      "text": "Perjalanan seribu li dimulai dari satu langkah kecil.",
+      "source": "Laozi — Tiongkok",
+      "theme": "permulaan",
+      "image": "https://images.unsplash.com/photo-1446329813274-7c9036bb9a15?q=80&w=600"
+    },
+    {
+      "text": "Yang lembut mengalahkan yang keras, yang lemah mengalahkan yang kuat.",
+      "source": "Laozi — Tiongkok",
+      "theme": "kelenturan",
+      "image": "https://images.unsplash.com/photo-1507499739999-097706ad8914?q=80&w=600"
+    },
+    {
+      "text": "Ketahuilah orang lain itu bijaksana, mengenal diri sendiri itu pencerahan.",
+      "source": "Laozi — Tiongkok",
+      "theme": "kesadaran diri",
+      "image": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=600"
+    },
+    {
+      "text": "Tidak peduli seberapa lambat kau berjalan, asal jangan pernah berhenti.",
+      "source": "Konfusius — Tiongkok",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600"
+    },
+    {
+      "text": "Orang yang memindahkan gunung memulainya dengan memindahkan batu-batu kecil.",
+      "source": "Konfusius — Tiongkok",
+      "theme": "langkah kecil",
+      "image": "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?q=80&w=600"
+    },
+    {
+      "text": "Permata tidak dapat dipoles tanpa gesekan, manusia tidak sempurna tanpa cobaan.",
+      "source": "Konfusius — Tiongkok",
+      "theme": "ketabahan",
+      "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600"
+    },
+    {
+      "text": "Di tengah kekacauan, selalu tersimpan peluang yang indah.",
+      "source": "Sun Tzu — Tiongkok",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=600"
+    },
+    {
+      "text": "Mangkuk yang pecah dan disambung dengan emas menjadi lebih indah dari sebelumnya.",
+      "source": "Filosofi Kintsugi — Jepang",
+      "theme": "penyembuhan",
+      "image": "https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=600"
+    },
+    {
+      "text": "Bambu yang melentur diterpa badai jauh lebih kuat daripada pohon ek besar yang menolak angin.",
+      "source": "Pepatah Timur — Tiongkok-Jepang",
+      "theme": "kelenturan",
+      "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=600"
+    },
+    {
+      "text": "Jatuh tujuh kali, bangkitlah delapan kali.",
+      "source": "Pepatah Jepang (Nanakorobi Yaoki)",
+      "theme": "ketabahan",
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600"
+    },
+    {
+      "text": "Bunga sakura paling indah justru pada momen sesaat sebelum ia gugur ditiup angin.",
+      "source": "Konsep Wabi-Sabi — Jepang",
+      "theme": "penerimaan",
+      "image": "https://images.unsplash.com/photo-1495344517868-8ebaf0a2044a?q=80&w=600"
+    },
+    {
+      "text": "Bahkan sungai yang paling berkelok-kelok pun pada akhirnya akan sampai ke lautan luas.",
+      "source": "Pepatah Korea",
+      "theme": "kepasrahan",
+      "image": "https://images.unsplash.com/photo-1455577380025-4321f1e1dca7?q=80&w=600"
+    },
+    {
+      "text": "Akar pohon yang tertancap dalam ke bumi tidak pernah takut seberapa kencang angin badai berembus.",
+      "source": "Pepatah Jawa — Nusantara",
+      "theme": "keteguhan",
+      "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=600"
+    },
+    {
+      "text": "Berakit-rakit ke hulu, berenang-renang ke tepian. Bersakit-sakit dahulu, bersenang-senang kemudian.",
+      "source": "Sastra Melayu — Nusantara",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=600"
+    },
+    {
+      "text": "Pikiran yang tenang adalah awal yang sejati dari kesehatan jiwa.",
+      "source": "Siddhārtha Gautama — India",
+      "theme": "ketenang",
+      "image": "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?q=80&w=600"
+    },
+    {
+      "text": "Seribu lilin dapat dinyalakan dari satu lilin tanpa pernah memendekkan usianya.",
+      "source": "Siddhārtha Gautama — India",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1514411153578-204b89416353?q=80&w=600"
+    },
+    {
+      "text": "Lukamu adalah tempat di mana cahaya pertama kali masuk ke dalam dirimu.",
+      "source": "Jalaluddin Rumi — Persia",
+      "theme": "penyembuhan",
+      "image": "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?q=80&w=600"
+    },
+    {
+      "text": "Jangan bersedih, karena apa pun yang hilang darimu akan kembali dalam bentuk yang lain.",
+      "source": "Jalaluddin Rumi — Persia",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1507499739999-097706ad8914?q=80&w=600"
+    },
+    {
+      "text": "Tidak ada malam gelap yang tidak diakhiri oleh terbitnya matahari pagi.",
+      "source": "Pepatah Arab",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?q=80&w=600"
+    },
+    {
+      "text": "Keindahan bukan terletak pada wajah; keindahan adalah cahaya murni di dalam hati.",
+      "source": "Khalil Gibran — Lebanon",
+      "theme": "kedalaman",
+      "image": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=600"
+    },
+    {
+      "text": "Jika ingin berjalan cepat, berjalanlah sendiri. Namun jika ingin berjalan jauh, berjalanlah bersama.",
+      "source": "Pepatah Afrika",
+      "theme": "kebersamaan",
+      "image": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=600"
+    },
+    {
+      "text": "Di tengah musim dingin, akhirnya aku menemukan bahwa ada musim panas yang tak terkalahkan dalam diriku.",
+      "source": "Albert Camus — Prancis",
+      "theme": "ketabahan",
+      "image": "https://images.unsplash.com/photo-1482531007909-192ac913980a?q=80&w=600"
+    },
+    {
+      "text": "Yang tidak membunuhmu akan membuatmu berdiri jauh lebih tangguh.",
+      "source": "Friedrich Nietzsche — Jerman",
+      "theme": "ketabahan",
+      "image": "https://images.unsplash.com/photo-1508873696983-2df519f0397e?q=80&w=600"
+    },
+    {
+      "text": "Kebahagiaan hidupmu sangat bergantung pada kualitas pikiran yang kau pelihara.",
+      "source": "Marcus Aurelius — Roma",
+      "theme": "ketenangan",
+      "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=600"
+    },
+    {
+      "text": "Bukan karena hal-hal terasa sulit kita tidak berani; melainkan karena kita tidak beranilah hal-hal tersebut menjadi sulit.",
+      "source": "Seneca — Roma",
+      "theme": "keberanian",
+      "image": "https://images.unsplash.com/photo-1446329813274-7c9036bb9a15?q=80&w=600"
+    },
+    {
+      "text": "Tak seorang pun mandi di sungai yang sama dua kali, karena airnya terus mengalir dan dirinya terus berubah.",
+      "source": "Heraklitus — Yunani",
+      "theme": "perubahan",
+      "image": "https://images.unsplash.com/photo-1455577380025-4321f1e1dca7?q=80&w=600"
+    },
+    {
+      "text": "Setiap awan gelap selalu menyimpan lapisan pelapis perak yang diterangi cahaya.",
+      "source": "Pepatah Inggris",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=600"
+    },
+    {
+      "text": "Hidup itu seperti mengendarai sepeda. Untuk menjaga keseimbanganmu, kau harus terus bergerak maju.",
+      "source": "Albert Einstein — Jerman",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=600"
+    },
+    {
+      "text": "Kapal di pelabuhan sangatlah aman, namun bukan untuk itu sebuah kapal diciptakan.",
+      "source": "John A. Shedd — Amerika",
+      "theme": "keberanian",
+      "image": "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=600"
+    },
+    {
+      "text": "Bukan beban hidup yang menghancurkanmu, melainkan caramu memikulnya di atas pundak.",
+      "source": "Pepatah Barat",
+      "theme": "ketabahan",
+      "image": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600"
+    },
+    {
+      "text": "Satu pertemuan, satu kesempatan yang tidak akan pernah terulang kembali dalam hidup.",
+      "source": "Sen no Rikyu — Jepang (Ichigo Ichie)",
+      "theme": "kehadiran",
+      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=600"
+    },
+    {
+      "text": "Pohon yang besar bermula dari benih yang sangat kecil, bangunan megah bermula dari tumpukan tanah.",
+      "source": "Laozi — Tiongkok",
+      "theme": "permulaan",
+      "image": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?q=80&w=600"
+    },
+    {
+      "text": "Jangan batasi anak-anakmu dengan pengetahuanmu sendiri, karena mereka lahir di zaman yang berbeda.",
+      "source": "Pepatah Ibrani",
+      "theme": "kebebasan",
+      "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600"
+    },
+    {
+      "text": "Mereka yang tidak bisa mengingat masa lalu dikutuk untuk mengulanginya kembali.",
+      "source": "George Santayana — Spanyol",
+      "theme": "kebijaksanaan",
+      "image": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=600"
+    },
+    {
+      "text": "Harapan adalah mimpi dari seorang manusia yang terjaga di kegelapan.",
+      "source": "Aristoteles — Yunani",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600"
+    },
+    {
+      "text": "Kemarahan itu seperti menggenggam bara api untuk dilemparkan ke orang lain; kamulah yang pertama terbakar.",
+      "source": "Siddhārtha Gautama — India",
+      "theme": "kedamaian",
+      "image": "https://images.unsplash.com/photo-1508873696983-2df519f0397e?q=80&w=600"
+    },
+    {
+      "text": "Siapa yang menabur kebaikan, ia akan menuai kebahagiaan yang sejati di kemudian hari.",
+      "source": "Pepatah Nusantara",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=600"
+    },
+    {
+      "text": "Air yang mengalir lambat mampu mengikis batu karang yang paling keras sekalipun.",
+      "source": "Pepatah Melayu",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=600"
+    },
+    {
+      "text": "Belajar tanpa berpikir adalah kesia-siaan, namun berpikir tanpa belajar adalah bahaya yang nyata.",
+      "source": "Konfusius — Tiongkok",
+      "theme": "kebijaksanaan",
+      "image": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?q=80&w=600"
+    },
+    {
+      "text": "Bintang paling terang sering kali lahir dari langit malam yang paling pekat.",
+      "source": "Renungan Aborigin — Australia",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=600"
+    },
+    {
+      "text": "Hutan yang sunyi menumbuhkan rahasia bumi, pikiran yang hening menyingkap kebenaran sejati.",
+      "source": "Ajaran Sufi",
+      "theme": "ketenangan",
+      "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=600"
+    },
+    {
+      "text": "Hanya ada satu kegagalan yang mutlak, yaitu berhenti melangkah sebelum sampai ke tujuan.",
+      "source": "Pepatah Tibet",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600"
+    },
+    {
+      "text": "Yang mengendalikan orang lain mungkin kuat, tetapi yang menaklukkan diri sendiri adalah yang perkasa.",
+      "source": "Laozi — Tiongkok",
+      "theme": "kesadaran diri",
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600"
+    },
+    {
+      "text": "Jangan mengukur jalan hidupmu dengan ukuran kaki orang lain.",
+      "source": "Pepatah Jawa",
+      "theme": "kesadaran diri",
+      "image": "https://images.unsplash.com/photo-1485199692108-c3b5069de6a0?q=80&w=600"
+    },
+    {
+      "text": "Satu kata yang hangat mampu menghangatkan tiga bulan musim dingin yang membeku.",
+      "source": "Pepatah Jepang",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=600"
+    },
+    {
+      "text": "Kebahagiaan sejati tidak berasal dari apa yang kita dapatkan, melainkan dari apa yang kita lepaskan.",
+      "source": "Ajaran Zen",
+      "theme": "penerimaan",
+      "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?q=80&w=600"
+    },
+    {
+      "text": "Dua orang yang memandang dari jeruji penjara yang sama, satu melihat lumpur, yang lain melihat bintang.",
+      "source": "Frederick Langbridge",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=600"
+    },
+    {
+      "text": "Sebatang lilin tidak kehilangan cahayanya saat ia menyalakan lilin yang lain.",
+      "source": "Pepatah Persia",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1514411153578-204b89416353?q=80&w=600"
+    },
+    {
+      "text": "Kebencian tidak akan pernah berakhir jika dibalas dengan kebencian, hanya cinta yang dapat mengakhirinya.",
+      "source": "Siddhārtha Gautama — India",
+      "theme": "kedamaian",
+      "image": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=600"
+    },
+    {
+      "text": "Setiap perjalanan yang indah dimulai dari dalam dirimu sendiri.",
+      "source": "Jalaluddin Rumi — Persia",
+      "theme": "kesadaran diri",
+      "image": "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?q=80&w=600"
+    },
+    {
+      "text": "Jika kau ingin tahu karakter asli seseorang, berikan ia kekuasaan.",
+      "source": "Abraham Lincoln — Amerika",
+      "theme": "kebijaksanaan",
+      "image": "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?q=80&w=600"
+    },
+    {
+      "text": "Hidup bukanlah tentang menemukan dirimu, melainkan tentang menciptakan dirimu secara utuh.",
+      "source": "George Bernard Shaw — Irlandia",
+      "theme": "kebebasan",
+      "image": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?q=80&w=600"
+    },
+    {
+      "text": "Untuk mendapatkan sesuatu yang belum pernah kau miliki, kau harus melakukan sesuatu yang belum pernah kau lakukan.",
+      "source": "Thomas Jefferson — Amerika",
+      "theme": "keberanian",
+      "image": "https://images.unsplash.com/photo-1444464666168-49d633b86797?q=80&w=600"
+    },
+    {
+      "text": "Seorang pemberani bukan dia yang tidak merasa takut, melainkan dia yang berhasil menaklukkan rasa takut itu.",
+      "source": "Nelson Mandela — Afrika Selatan",
+      "theme": "keberanian",
+      "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=600"
+    },
+    {
+      "text": "Seni tertinggi adalah seni melepaskan hal-hal yang tidak dapat kita kendalikan.",
+      "source": "Epictetus — Stoikisme Yunani",
+      "theme": "penerimaan",
+      "image": "https://images.unsplash.com/photo-1455577380025-4321f1e1dca7?q=80&w=600"
+    },
+    {
+      "text": "Kesedihan adalah malam yang mempersiapkan jiwamu untuk menyambut fajar kebahagiaan.",
+      "source": "Khalil Gibran — Lebanon",
+      "theme": "penyembuhan",
+      "image": "https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?q=80&w=600"
+    },
+    {
+      "text": "Air yang tenang menyimpan kedalaman jiwa yang tidak tampak dari permukaannya.",
+      "source": "Pepatah Skandinavia",
+      "theme": "ketenangan",
+      "image": "https://images.unsplash.com/photo-1465447142348-e9952c393450?q=80&w=600"
+    },
+    {
+      "text": "Bukan rasa sakit yang membuat kita menderita, melainkan bayangan kita tentang rasa sakit itu.",
+      "source": "Seneca — Roma",
+      "theme": "kesadaran diri",
+      "image": "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?q=80&w=600"
+    },
+    {
+      "text": "Kita adalah apa yang kita lakukan berulang kali. Keunggulan bukanlah tindakan, melainkan kebiasaan.",
+      "source": "Aristoteles — Yunani",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1434064511983-18c6dae20ed5?q=80&w=600"
+    },
+    {
+      "text": "Satu-satunya kegelapan yang nyata di dunia ini adalah kebodohan dan ketidaktahuan kita.",
+      "source": "Socrates — Yunani",
+      "theme": "kebijaksanaan",
+      "image": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=600"
+    },
+    {
+      "text": "Setiap badai pasti akan kehabisan hujan pada akhirnya.",
+      "source": "Pepatah Barat",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?q=80&w=600"
+    },
+    {
+      "text": "Pohon yang condong mengikuti tiupan angin kencang akan bertahan, yang kaku akan patah tumbang.",
+      "source": "Pepatah Eropa",
+      "theme": "kelenturan",
+      "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=600"
+    },
+    {
+      "text": "Jika kau menanam kejujuran, kau akan menuai kepercayaan yang abadi dari sesamamu.",
+      "source": "Pepatah Nusantara",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=600"
+    },
+    {
+      "text": "Kapal yang berlayar tanpa tujuan tidak akan pernah menemukan arah angin yang menguntungkan.",
+      "source": "Seneca — Roma",
+      "theme": "tujuan",
+      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=600"
+    },
+    {
+      "text": "Yang melupakan asal-usul tanah leluhurnya bagaikan pohon besar yang kehilangan akarnya.",
+      "source": "Pepatah Afrika Barat",
+      "theme": "keteguhan",
+      "image": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=600"
+    },
+    {
+      "text": "Waktu bagaikan aliran air sungai, kau tidak dapat menyentuh air yang sama untuk kedua kalinya.",
+      "source": "Heraklitus — Yunani",
+      "theme": "perubahan",
+      "image": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=600"
+    },
+    {
+      "text": "Tinggalkan dunia sedikit lebih baik daripada ketika kau pertama kali memasukinya.",
+      "source": "Robert Baden-Powell — Inggris",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600"
+    },
+    {
+      "text": "Masa depan adalah milik mereka yang percaya pada keindahan mimpi-mimpi mereka.",
+      "source": "Eleanor Roosevelt — Amerika",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600"
+    },
+    {
+      "text": "Jika kau ingin menembus kegelapan malam, jadilah lilin kecil yang menyalakan harapan sesamamu.",
+      "source": "Pepatah Tiongkok",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1514411153578-204b89416353?q=80&w=600"
+    },
+    {
+      "text": "Penderitaan bukanlah hal buruk jika ia berhasil mematangkan jiwamu menjadi lebih bijaksana.",
+      "source": "Marcus Aurelius — Roma",
+      "theme": "ketabahan",
+      "image": "https://images.unsplash.com/photo-1507499739999-097706ad8914?q=80&w=600"
+    },
+    {
+      "text": "Setiap daun yang gugur adalah puisi sunyi alam semesta tentang arti keikhlasan melepaskan.",
+      "source": "Ajaran Zen",
+      "theme": "penerimaan",
+      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=600"
+    },
+    {
+      "text": "Satu generasi menanam pohon, generasi berikutnya menikmati keteduhannya yang damai.",
+      "source": "Pepatah Tiongkok",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=600"
+    },
+    {
+      "text": "Yang melihat ke luar sedang bermimpi, yang melihat ke dalam sedang terjaga menemukan diri.",
+      "source": "Carl Jung — Swiss",
+      "theme": "kesadaran diri",
+      "image": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=600"
+    },
+    {
+      "text": "Bukan seberapa lama kita hidup, melainkan seberapa dalam makna hidup yang kita tinggalkan.",
+      "source": "Ralph Waldo Emerson — Amerika",
+      "theme": "kebijaksanaan",
+      "image": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=600"
+    },
+    {
+      "text": "Jangan pernah bernegosiasi dengan ketakutanmu, melangkah saja dan biarkan ketakutan itu sirna.",
+      "source": "Pepatah Skandinavia",
+      "theme": "keberanian",
+      "image": "https://images.unsplash.com/photo-1446329813274-7c9036bb9a15?q=80&w=600"
+    },
+    {
+      "text": "Dibutuhkan keheningan yang dalam untuk mendengarkan bisikan kebenaran sejati di hatimu.",
+      "source": "Laozi — Tiongkok",
+      "theme": "ketenangan",
+      "image": "https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?q=80&w=600"
+    },
+    {
+      "text": "Luka yang kau rasakan hari ini adalah awal dari tumbuhnya kekuatan baru yang tak terkalahkan.",
+      "source": "Jalaluddin Rumi — Persia",
+      "theme": "penyembuhan",
+      "image": "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?q=80&w=600"
+    },
+    {
+      "text": "Dalam kepasrahan yang tulus terdapat kekuatan raksasa yang mampu memindahkan gunung.",
+      "source": "Konfusius — Tiongkok",
+      "theme": "kepasrahan",
+      "image": "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?q=80&w=600"
+    },
+    {
+      "text": "Seluruh dunia ini adalah sebuah panggung sandiwara, dan kita adalah para pemainnya.",
+      "source": "William Shakespeare — Inggris",
+      "theme": "kebijaksanaan",
+      "image": "https://images.unsplash.com/photo-1503095396549-807759245b35?q=80&w=600"
+    },
+    {
+      "text": "Tanah subur tidak akan pernah menghasilkan apa pun tanpa kerja keras menabur benih.",
+      "source": "Pepatah Romawi",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1500627869374-13cd993b1115?q=80&w=600"
+    },
+    {
+      "text": "Keberanian bukanlah ketiadaan rasa takut, melainkan keyakinan bahwa ada yang lebih penting dari rasa takut.",
+      "source": "Ambrose Redmoon — Amerika",
+      "theme": "keberanian",
+      "image": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600"
+    },
+    {
+      "text": "Jika kau ingin berjalan jauh, lepaskan semua beban masa lalu yang menghambat langkahmu.",
+      "source": "Ajaran Buddha — India",
+      "theme": "kebebasan",
+      "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600"
+    },
+    {
+      "text": "Malam hari selalu menyembunyikan keindahan dunia agar kita belajar menghargai cahaya fajar.",
+      "source": "Pepatah Arab",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?q=80&w=600"
+    },
+    {
+      "text": "Rumah yang kokoh dibangun batu demi batu, bukan dengan satu kepakan mimpi belaka.",
+      "source": "Pepatah Skotlandia",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=600"
+    },
+    {
+      "text": "Satu senyuman yang tulus mampu meruntuhkan benteng kesalahpahaman yang paling kokoh.",
+      "source": "Pepatah Nusantara",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=600"
+    },
+    {
+      "text": "Lautan yang luas tidak akan pernah menolak aliran dari sungai kecil manapun.",
+      "source": "Pepatah Karibia",
+      "theme": "penerimaan",
+      "image": "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=600"
+    },
+    {
+      "text": "Setiap akhir yang menyakitkan menyimpan benih dari permulaan baru yang jauh lebih indah.",
+      "source": "Pepatah Eropa Timur",
+      "theme": "harapan",
+      "image": "https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?q=80&w=600"
+    },
+    {
+      "text": "Diam bukanlah kelemahan, ia adalah benteng dari kedalaman jiwa yang bijaksana.",
+      "source": "Renungan Taoisme",
+      "theme": "ketenangan",
+      "image": "https://images.unsplash.com/photo-1465447142348-e9952c393450?q=80&w=600"
+    },
+    {
+      "text": "Yang mengalir bersama arus kehidupan akan sampai lebih jauh daripada yang berkeras melawannya.",
+      "source": "Pepatah Stoik",
+      "theme": "kelenturan",
+      "image": "https://images.unsplash.com/photo-1455577380025-4321f1e1dca7?q=80&w=600"
+    },
+    {
+      "text": "Jangan pernah takut berjalan lambat, takutlah ketika kau memutuskan untuk berhenti melangkah.",
+      "source": "Pepatah Tiongkok",
+      "theme": "ketekunan",
+      "image": "https://images.unsplash.com/photo-1446329813274-7c9036bb9a15?q=80&w=600"
+    },
+    {
+      "text": "Bunga yang tumbuh di tengah retakan batu adalah bukti nyata dari indahnya ketabahan hidup.",
+      "source": "Pepatah Stoik modern",
+      "theme": "ketabahan",
+      "image": "https://images.unsplash.com/photo-1482531007909-192ac913980a?q=80&w=600"
+    },
+    {
+      "text": "Yang mengenal dirinya sendiri tidak akan pernah goyah oleh pujian maupun cacian orang lain.",
+      "source": "Siddhārtha Gautama — India",
+      "theme": "kesadaran diri",
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600"
+    },
+    {
+      "text": "Cermin yang berdebu tidak akan pernah bisa memantulkan cahaya matahari dengan sempurna.",
+      "source": "Renungan Sufisme",
+      "theme": "kesadaran diri",
+      "image": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=600"
+    },
+    {
+      "text": "Setiap luka adalah pintu masuk bagi cahaya kebenaran batiniahmu.",
+      "source": "Jalaluddin Rumi — Persia",
+      "theme": "penyembuhan",
+      "image": "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?q=80&w=600"
+    },
+    {
+      "text": "Hari kemarin adalah kenangan, hari esok adalah misteri, hari ini adalah hadiah yang sejati.",
+      "source": "Pepatah kuno — Timur Tengah",
+      "theme": "kehadiran",
+      "image": "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?q=80&w=600"
+    },
+    {
+      "text": "Di mana ada cinta yang tulus, di situ selalu ada jalan keluar dari kegelapan terdalam.",
+      "source": "Mahatma Gandhi — India",
+      "theme": "kebaikan",
+      "image": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=600"
+    },
+    {
+      "text": "Jangan biarkan dunia luar mendikte kedamaian abadi yang ada di dalam hatimu.",
+      "source": "Marcus Aurelius — Roma",
+      "theme": "ketenangan",
+      "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=600"
+    },
+    {
+      "text": "Kebijaksanaan sejati adalah menyadari betapa sedikitnya hal yang sebenarnya kita ketahui.",
+      "source": "Socrates — Yunani",
+      "theme": "kebijaksanaan",
+      "image": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=600"
+    },
+    {
+      "text": "Pohon baobab tidak pernah tumbuh dalam satu malam, ia menanti ratusan tahun untuk meneduhkan bumi.",
+      "source": "Pepatah Afrika",
+      "theme": "kesabaran",
+      "image": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=600"
+    },
+    {
+      "text": "Hati yang bersyukur adalah magnet bagi terkumpulnya kebahagiaan-kebahagiaan baru.",
+      "source": "Pepatah Ibrani",
+      "theme": "penerimaan",
+      "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?q=80&w=600"
+    }
+  ];
+
+  let quotesPool = [];
+  let displayedQuotesCount = 0;
+  const totalQuotesCount = quotesDatabase.length;
+
+  const cardEl = document.getElementById('card');
+  const textEl = document.getElementById('quote-text');
+  const sourceEl = document.getElementById('quote-source');
+  const themeEl = document.getElementById('quote-theme');
+  const imageEl = document.getElementById('quote-image');
+  const counterEl = document.getElementById('counter-display');
+  const nextBtn = document.getElementById('new-quote-btn');
+  const favBtn = document.getElementById('fav-btn');
+
+  function refillQuotesPool() {
+    quotesPool = [...quotesDatabase];
+    displayedQuotesCount = 0;
+    
+    // Fisher-Yates Shuffle
+    for (let i = quotesPool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [quotesPool[i], quotesPool[j]] = [quotesPool[j], quotesPool[i]];
+    }
+  }
+
+  let isTransitioning = false;
+
+  function loadNextQuote() {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    nextBtn.disabled = true;
+
+    if (quotesPool.length === 0) {
+      refillQuotesPool();
+    }
+
+    const currentQuote = quotesPool.pop();
+    displayedQuotesCount++;
+
+    // Fade-out card
+    cardEl.classList.add('flip');
+
+    // Reset favorite button
+    favBtn.classList.remove('active');
+    favBtn.innerHTML = '&#9825;';
+
+    setTimeout(() => {
+      textEl.textContent = `"${currentQuote.text}"`;
+      sourceEl.textContent = `— ${currentQuote.source}`;
+      themeEl.textContent = currentQuote.theme;
+      counterEl.textContent = `${displayedQuotesCount} / ${totalQuotesCount}`;
+
+      imageEl.classList.remove('loaded');
+
+      const tempImage = new Image();
+      let hasLoadedImage = false;
+
+      // Safe Failsafe Timeout - Prevent app from locking up on slow connections
+      const fallbackTimer = setTimeout(() => {
+        if (!hasLoadedImage) {
+          hasLoadedImage = true;
+          imageEl.src = "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600";
+          revealCard();
+        }
+      }, 1200);
+
+      function revealCard() {
+        imageEl.classList.add('loaded');
+        cardEl.classList.remove('flip');
+        
+        setTimeout(() => {
+          isTransitioning = false;
+          nextBtn.disabled = false;
+        }, 350);
+      }
+
+      tempImage.onload = () => {
+        if (!hasLoadedImage) {
+          hasLoadedImage = true;
+          clearTimeout(fallbackTimer);
+          imageEl.src = currentQuote.image;
+          revealCard();
+        }
+      };
+
+      tempImage.onerror = () => {
+        if (!hasLoadedImage) {
+          hasLoadedImage = true;
+          clearTimeout(fallbackTimer);
+          imageEl.src = "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=600";
+          revealCard();
+        }
+      };
+
+      tempImage.src = currentQuote.image;
+
+    }, 350);
+  }
+
+  favBtn.addEventListener('click', function() {
+    this.classList.toggle('active');
+    if (this.classList.contains('active')) {
+      this.innerHTML = '&hearts;';
+    } else {
+      this.innerHTML = '&#9825;';
+    }
+  });
+
+  nextBtn.addEventListener('click', loadNextQuote);
+
+  refillQuotesPool();
+  loadNextQuote();
+</script>
+</body>
+</html>
